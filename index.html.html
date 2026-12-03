@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Problem Solve | Operations Intelligence</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#071b16;--panel:#0d2a22;--panel2:#10372b;--green:#1f9d68;--mint:#67e6a8;--lime:#b8f36b;--text:#effff6;--muted:#9bb8aa;--line:rgba(151,229,188,.13);--shadow:0 18px 55px rgba(0,0,0,.24)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 0%,#174d38 0,transparent 28%),radial-gradient(circle at 95% 10%,#103d30 0,transparent 25%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{padding:26px 4.5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:rgba(5,23,18,.65);backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+.brand{display:flex;gap:14px;align-items:center}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--mint),#087347);display:grid;place-items:center;color:#062319;font-weight:1000;font-size:23px;box-shadow:0 0 28px #39d58a55}.brand h1{font-size:19px;margin:0;letter-spacing:1.2px}.brand small{color:var(--muted);display:block;margin-top:4px;letter-spacing:2px;font-size:10px}
+.header-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.live{width:8px;height:8px;background:var(--mint);border-radius:50%;box-shadow:0 0 12px var(--mint);display:inline-block;margin-right:7px}
+main{max-width:1600px;margin:auto;padding:34px 4.5% 60px}.hero{text-align:center;padding:28px 10px 34px;animation:rise .7s ease both}.eyebrow{color:var(--mint);font-size:12px;font-weight:800;letter-spacing:4px;text-transform:uppercase}.hero h2{font-size:clamp(30px,4vw,48px);margin:13px 0 10px;line-height:1.15}.hero h2 span{background:linear-gradient(90deg,#eafff3,var(--mint),var(--lime));-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:15px;margin:0}
+.toolbar{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:12px;background:rgba(13,42,34,.85);border:1px solid var(--line);padding:16px;border-radius:20px;box-shadow:var(--shadow);margin-bottom:22px}
+.upload{border:1px dashed #4baf7f;border-radius:13px;padding:10px 13px;display:flex;align-items:center;gap:12px;cursor:pointer;background:#123b2d;transition:.25s}.upload:hover{background:#19523b;transform:translateY(-2px)}.upload strong{display:block;font-size:13px}.upload small{color:var(--muted);font-size:10px}.upload input{display:none}
+select,input[type=search]{width:100%;background:#09251d;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:12px;outline:none;font-size:12px;min-width:0}select:focus,input:focus{border-color:var(--mint)}select option{background:#0d2a22}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px;justify-content:flex-end}.btn{border:1px solid var(--line);background:#123b2d;color:var(--text);padding:11px 16px;border-radius:11px;cursor:pointer;font-weight:700;font-size:12px;transition:.25s}.btn:hover{background:#1b6546;transform:translateY(-2px)}.btn.primary{background:linear-gradient(120deg,#1b9b64,#0d6845);border:0}
+.status{color:var(--muted);font-size:12px;margin-right:auto;align-self:center}.status b{color:var(--mint)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:22px}.card,.chart-card,.table-card{background:linear-gradient(145deg,rgba(17,55,42,.96),rgba(9,35,27,.96));border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);position:relative;overflow:hidden}.kpi{padding:20px;min-height:132px;animation:rise .65s ease both;transition:.3s}.kpi:hover,.chart-card:hover{transform:translateY(-4px);border-color:#58d89b66}.kpi:before{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#56dc9b0d;right:-25px;top:-30px}.kpi .label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}.kpi .value{font-size:clamp(23px,2vw,32px);font-weight:850;margin:13px 0 6px;letter-spacing:-1px}.kpi .sub{font-size:10px;color:var(--mint)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:32px 2px 15px}.section-head h3{font-size:18px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:6px 0 0}.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chart-card{padding:19px;min-height:310px;transition:.3s;animation:rise .7s ease both}.chart-card.wide{grid-column:span 2}.chart-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.chart-title h4{margin:0;font-size:13px}.chart-title span{color:var(--mint);font-size:10px;letter-spacing:1px}.canvas-wrap{height:245px;position:relative}.table-card{padding:20px;margin-top:18px}.table-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.table-top h3{margin:0;font-size:16px}.table-wrap{overflow:auto;max-height:440px;border-radius:12px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}th{background:#174b37;color:#c9f9df;position:sticky;top:0;text-align:left;padding:12px}td{padding:11px 12px;border-bottom:1px solid var(--line);color:#d6e9df}tr:hover td{background:#ffffff08}.empty{padding:34px;text-align:center;color:var(--muted);font-size:13px}.hint{color:var(--muted);font-size:11px;line-height:1.7;margin-top:12px}.footer{text-align:center;color:#729887;font-size:10px;letter-spacing:1px;margin-top:35px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes glow{0%,100%{box-shadow:0 0 12px #56dc9b22}50%{box-shadow:0 0 26px #56dc9b55}}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.toolbar{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){header{padding:17px 5%}.header-right{display:none}main{padding:20px 4%}.toolbar{grid-template-columns:1fr 1fr}.upload{grid-column:span 2}.kpis{grid-template-columns:repeat(2,1fr)}.chart-grid{grid-template-columns:1fr}.chart-card.wide{grid-column:span 1}.section-head{align-items:start;flex-direction:column;gap:6px}.chart-card{min-height:290px}.canvas-wrap{height:220px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">PS</div><div><h1>PROBLEM SOLVE</h1><small>OPERATIONS INTELLIGENCE PORTAL</small></div></div><div class="header-right"><span><i class="live"></i>LIVE ANALYTICS</span><span id="today"></span></div></header>
+<main>
+<section class="hero"><div class="eyebrow">WAREHOUSE PERFORMANCE • DATA INSIGHTS</div><h2>Operations <span>Dashboard</span></h2><p>Upload your Excel report and turn operational data into clear decisions.</p></section>
+<section class="toolbar">
+<label class="upload"><span style="font-size:25px">↥</span><span><strong>Upload Excel / CSV</strong><small>Choose a new report to analyze</small></span><input id="fileInput" type="file" accept=".xlsx,.xls,.csv"></label>
+<select id="dateFilter"><option value="">All dates</option></select>
+<select id="warehouseFilter"><option value="">All warehouses</option></select>
+<select id="reasonFilter"><option value="">All reasons</option></select>
+<select id="statusFilter"><option value="">All statuses</option></select>
+</section>
+<div class="actions"><div class="status" id="statusText">Using <b>demo data</b> — upload your sheet to begin.</div><button class="btn" id="resetBtn">Reset filters</button><button class="btn primary" id="exportBtn">Export filtered CSV ↓</button></div>
+<section class="kpis" id="kpis"></section>
+<div class="section-head"><div><h3>Performance Analytics</h3><p>Ten visual views generated from the columns in your uploaded file</p></div></div>
+<section class="chart-grid" id="charts"></section>
+<section class="table-card"><div class="table-top"><div><h3>Detailed Data Explorer</h3><div class="hint" style="margin:4px 0 0">Search, review and validate the imported records.</div></div><input type="search" id="tableSearch" placeholder="Search all columns..." style="max-width:260px"></div><div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table><div class="empty" id="emptyState" style="display:none">No records match the selected filters.</div></div><div class="hint" id="rowCount"></div></section>
+<div class="footer">PROBLEM SOLVE OPERATIONS • BUILT FOR DATA-DRIVEN DECISIONS</div>
+</main>
+<script>
+const demo=[
+{Date:"2026-11-01",Warehouse:"CAI04",issue_reason:"Missing in sortation", "OB Status":"Under Investigation",item_number:"ITM1001",final_price_aed:420,Shift:"Morning"},
+{Date:"2026-11-02",Warehouse:"CAI04",issue_reason:"Damaged", "OB Status":"Closed",item_number:"ITM1002",final_price_aed:180,Shift:"Night"},
+{Date:"2026-11-03",Warehouse:"CAI09",issue_reason:"Missing in QC", "OB Status":"Pending",item_number:"ITM1003",final_price_aed:650,Shift:"Morning"},
+{Date:"2026-11-04",Warehouse:"CAI04",issue_reason:"Duplicate", "OB Status":"Closed",item_number:"ITM1004",final_price_aed:90,Shift:"Evening"},
+{Date:"2026-11-05",Warehouse:"CAI09",issue_reason:"Damaged", "OB Status":"Under Investigation",item_number:"ITM1005",final_price_aed:300,Shift:"Night"},
+{Date:"2026-11-06",Warehouse:"CAI04",issue_reason:"Missing in sortation", "OB Status":"Pending",item_number:"ITM1006",final_price_aed:125,Shift:"Morning"},
+{Date:"2026-11-07",Warehouse:"CAI09",issue_reason:"Wrong Putaway", "OB Status":"Closed",item_number:"ITM1007",final_price_aed:210,Shift:"Evening"},
+{Date:"2026-11-08",Warehouse:"CAI04",issue_reason:"Missing in QC", "OB Status":"Closed",item_number:"ITM1008",final_price_aed:510,Shift:"Night"},
+{Date:"2026-11-09",Warehouse:"CAI09",issue_reason:"Duplicate", "OB Status":"Pending",item_number:"ITM1009",final_price_aed:75,Shift:"Morning"},
+{Date:"2026-11-10",Warehouse:"CAI04",issue_reason:"Damaged", "OB Status":"Closed",item_number:"ITM1010",final_price_aed:840,Shift:"Evening"},
+{Date:"2026-11-11",Warehouse:"CAI09",issue_reason:"Missing in sortation", "OB Status":"Under Investigation",item_number:"ITM1011",final_price_aed:260,Shift:"Night"},
+{Date:"2026-11-12",Warehouse:"CAI04",issue_reason:"Wrong Putaway", "OB Status":"Closed",item_number:"ITM1012",final_price_aed:130,Shift:"Morning"}
+];
+let allRows=demo, filtered=demo, headers=Object.keys(demo[0]), charts=[];
+const $=id=>document.getElementById(id);
+$("today").textContent=new Date().toLocaleDateString();
+const norm=s=>String(s??"").toLowerCase().replace(/[^a-z0-9]/g,"");
+function findCol(keys){return headers.find(h=>keys.some(k=>norm(h).includes(norm(k))))||""}
+function numeric(v){return v!==""&&v!==null&&v!==undefined&&!isNaN(Number(String(v).replace(/,/g,"")))}
+function unique(col,rows=allRows){return col?[...new Set(rows.map(r=>String(r[col]??"")).filter(Boolean))].sort():[]}
+function fillSelect(id,col,label){let el=$(id),old=el.value;el.innerHTML=`<option value="">All ${label}</option>`+unique(col).map(v=>`<option>${esc(v)}</option>`).join("");if([...el.options].some(o=>o.value===old))el.value=old}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function getCols(){return{date:findCol(["date","missdate","created","timestamp","week"]),warehouse:findCol(["warehouse","wh"]),reason:findCol(["issue_reason","reason","problem"]),status:findCol(["obstatus","status","finalstatus"]),price:findCol(["finalprice","price","value","loss","aed"]),item:findCol(["itemnumber","purchaseitem","barcode","awb","shipment"]),shift:findCol(["shift"]),employee:findCol(["defaulter","employee","user"])}}
+function applyFilters(){let c=getCols(),d=$("dateFilter").value,w=$("warehouseFilter").value,r=$("reasonFilter").value,s=$("statusFilter").value,q=$("tableSearch").value.toLowerCase();filtered=allRows.filter(x=>(!d||String(x[c.date])===d)&&(!w||String(x[c.warehouse])===w)&&(!r||String(x[c.reason])===r)&&(!s||String(x[c.status])===s)&&(!q||headers.some(h=>String(x[h]??"").toLowerCase().includes(q))));render()}
+function groupCount(rows,col){let m={};rows.forEach(x=>{let k=String(x[col]??"Not specified")||"Not specified";m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function sum(rows,col){return rows.reduce((a,x)=>a+(numeric(x[col])?Number(String(x[col]).replace(/,/g,"")):0),0)}
+function money(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function renderKpis(){let c=getCols(),total=filtered.length,closed=c.status?filtered.filter(x=>/close|solved|resolved|complete/i.test(x[c.status])).length:0,open=total-closed,loss=c.price?sum(filtered,c.price):0,reasons=c.reason?unique(c.reason,filtered).length:0,items=c.item?new Set(filtered.map(x=>x[c.item]).filter(Boolean)).size:total;let values=[["TOTAL RECORDS",total,"Records in current view"],["CLOSED CASES",closed,`${total?Math.round(closed/total*100):0}% of total`],["OPEN / PENDING",open,"Requires follow-up"],["TOTAL VALUE",money(loss),"Sum of detected value column"],["ISSUE CATEGORIES",reasons,"Distinct reasons"],["UNIQUE ITEMS",items,"Distinct item / shipment IDs"]];$("kpis").innerHTML=values.map((v,i)=>`<div class="card kpi" style="animation-delay:${i*.07}s"><div class="label">${v[0]}</div><div class="value">${v[1]}</div><div class="sub">${v[2]}</div></div>`).join("")}
+const palette=["#55d99a","#2ca875","#a7ed6c","#167c55","#77c9a0","#c2f28a","#25885f","#4bbf87","#d2f5a3","#0e6042"];
+function chartConfig(type,labels,data,label){let base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:["doughnut","pie","polarArea"].includes(type),labels:{color:"#cce8d8",boxWidth:10,font:{size:10}}},tooltip:{backgroundColor:"#061c15",titleColor:"#fff",bodyColor:"#d5f5e3"}},scales:{x:{ticks:{color:"#9bb8aa",font:{size:9}},grid:{color:"rgba(255,255,255,.05)"}},y:{beginAtZero:true,ticks:{color:"#9bb8aa",font:{size:9}},grid:{color:"rgba(255,255,255,.07)"}}}};let isPie=["doughnut","pie","polarArea"].includes(type);return{type,data:{labels,datasets:[{label,data,backgroundColor:isPie?palette:palette[0],borderColor:isPie?"#0d2a22":palette[1],borderWidth:2,borderRadius:isPie?0:7,fill:type==="line"||type==="radar",tension:.38,pointRadius:3}]},options:{...base,scales:isPie?{}:base.scales}}}
+function makeChart(title,type,groups,wide=false){return{title,type,groups,wide}}
+function renderCharts(){charts.forEach(c=>c.destroy());charts=[];let c=getCols(),reason=c.reason?groupCount(filtered,c.reason):[],warehouse=c.warehouse?groupCount(filtered,c.warehouse):[],status=c.status?groupCount(filtered,c.status):[],shift=c.shift?groupCount(filtered,c.shift):[],employee=c.employee?groupCount(filtered,c.employee).slice(0,10):[],date=c.date?groupCount(filtered,c.date).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))):[],priceGroups=c.reason?reason.map(([k])=>[k,filtered.filter(x=>String(x[c.reason])===k).reduce((a,x)=>a+(c.price&&numeric(x[c.price])?Number(x[c.price]):0),0)]):[];
+let specs=[
+makeChart("Cases by Issue Reason","bar",reason),makeChart("Warehouse Distribution","doughnut",warehouse),makeChart("Case Status Breakdown","pie",status),makeChart("Daily / Period Trend","line",date,true),makeChart("Cases by Shift","polarArea",shift),makeChart("Top 10 Defaulters / Users","bar",employee),makeChart("Value by Issue Reason","bar",priceGroups),makeChart("Issue Reason Share","doughnut",reason),makeChart("Status Comparison","radar",status),makeChart("Warehouse Performance","bar",warehouse)
+];
+$("charts").innerHTML=specs.map((s,i)=>`<div class="chart-card ${s.wide?"wide":""}"><div class="chart-title"><h4>${i+1}. ${s.title}</h4><span>ANALYTICS 0${i+1}</span></div><div class="canvas-wrap"><canvas id="chart${i}"></canvas></div></div>`).join("");
+specs.forEach((s,i)=>{let el=$("chart"+i),has=s.groups.length;let labels=has?s.groups.map(x=>x[0]):["No matching column / data"],data=has?s.groups.map(x=>x[1]):[0];charts.push(new Chart(el,chartConfig(s.type,labels,data,s.title)))})}
+function renderTable(){ $("tableHead").innerHTML="<tr>"+headers.map(h=>`<th>${esc(h)}</th>`).join("")+"</tr>";$("tableBody").innerHTML=filtered.slice(0,500).map(r=>"<tr>"+headers.map(h=>`<td>${esc(r[h])}</td>`).join("")+"</tr>").join("");$("emptyState").style.display=filtered.length?"none":"block";$("rowCount").textContent=`Showing ${Math.min(filtered.length,500)} of ${filtered.length.toLocaleString()} filtered records${filtered.length>500?" (first 500 shown)":""}.`}
+function render(){renderKpis();renderCharts();renderTable();$("statusText").innerHTML=`Analyzing <b>${filtered.length.toLocaleString()}</b> of ${allRows.length.toLocaleString()} records`}
+function setupFilters(){let c=getCols();fillSelect("dateFilter",c.date,"dates");fillSelect("warehouseFilter",c.warehouse,"warehouses");fillSelect("reasonFilter",c.reason,"reasons");fillSelect("statusFilter",c.status,"statuses")}
+["dateFilter","warehouseFilter","reasonFilter","statusFilter","tableSearch"].forEach(id=>$(id).addEventListener(id==="tableSearch"?"input":"change",applyFilters));
+$("resetBtn").onclick=()=>{["dateFilter","warehouseFilter","reasonFilter","statusFilter","tableSearch"].forEach(id=>$(id).value="");applyFilters()};
+$("fileInput").addEventListener("change",async e=>{let file=e.target.files[0];if(!file)return;try{let data=await file.arrayBuffer(),wb=XLSX.read(data,{type:"array",cellDates:true}),ws=wb.Sheets[wb.SheetNames[0]],json=XLSX.utils.sheet_to_json(ws,{defval:""});if(!json.length)throw Error("The selected sheet is empty.");allRows=json;headers=Object.keys(json[0]);setupFilters();applyFilters();$("statusText").innerHTML=`Loaded <b>${esc(file.name)}</b> successfully`; }catch(err){alert("Could not read this file: "+err.message)}e.target.value=""});
+$("exportBtn").onclick=()=>{if(!filtered.length){alert("No data to export.");return}let csv=[headers.map(h=>'"'+String(h).replace(/"/g,'""')+'"').join(","),...filtered.map(r=>headers.map(h=>'"'+String(r[h]??"").replace(/"/g,'""')+'"').join(","))].join("\r\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"}));a.download="problem_solve_filtered_data.csv";a.click();URL.revokeObjectURL(a.href)};
+setupFilters();render();
+</script>
+</body></html>
